@@ -1,0 +1,44 @@
+<div class="brand-details" *ngIf="brand">
+  <h2>{{ brand.name }}</h2>
+
+  <div class="brand-image">
+    <img [src]="brand.image" alt="{{ brand.name }}" width="400" />
+  </div>
+
+  <div class="brand-description" *ngIf="brand.noidung">
+    <h3>Giới thiệu về hãng</h3>
+    <p>{{ brand.noidung }}</p>
+  </div>
+</div>
+
+<hr />
+<div class="car-list">
+  <div *ngFor="let car of cars" class="car-card">
+    <h4>{{ car.name }} - {{ car.type }}</h4>
+    
+    <p><strong>Giá thuê:</strong> {{ car.price | currency:'VND':'symbol':'1.0-0' }}</p>
+    <p><strong>Màu sắc:</strong> {{ car.color }}</p>
+    <p><strong>Năm sản xuất:</strong> {{ car.year | date:'yyyy' }}</p>
+    <p><strong>Số chỗ ngồi:</strong> {{ car.seats }}</p>
+    <p><strong>Hộp số:</strong> {{ car.transmission }}</p>
+    <p><strong>Số lượng:</strong> {{ car.quantity }}</p>
+    <p><strong>Trạng thái:</strong> 
+      <span [style.color]="car.available ? 'green' : 'red'">
+        {{ car.available ? 'Còn xe' : 'Hết xe' }}
+      </span>
+    </p>
+    <p *ngIf="car.description"><strong>Mô tả:</strong> {{ car.description }}</p>
+  
+    <!-- Hiển thị ảnh đại diện -->
+    <div class="car-images">
+      <img *ngIf="car.returnedImage" [src]="car.returnedImage" class="car-thumbnail" />
+    </div>
+  
+    <button class="book-button" (click)="onBookCar(car.id)">Đặt xe</button>
+  </div>
+</div>
+
+
+<div *ngIf="!brand">
+  <p>Đang tải dữ liệu...</p>
+</div>

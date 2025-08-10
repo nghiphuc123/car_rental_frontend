@@ -1,0 +1,97 @@
+<div class="admin-layout">
+  <app-admin-sidebar></app-admin-sidebar>
+
+  <div class="admin-main">
+    <div class="search-car-container">
+
+      <!-- SEARCH FORM -->
+      <div class="search-container" [formGroup]="searchCarForm">
+        <div class="search-box">
+        <label for="name">Tên xe:</label>
+        <input type="text" id="name" formControlName="name" placeholder="Nhập tên xe" />
+      </div>
+
+        <div class="search-box">
+          <label for="brand">Thương hiệu:</label>
+          <select id="brand" formControlName="brand">
+            <option value="" >Select a Brand</option>
+            <option *ngFor="let brand of listOfBrands" [value]="brand">{{ brand }}</option>
+          </select>
+
+          <label for="type">Kiểu xe:</label>
+          <select id="type" formControlName="type">
+            <option value="" >Select a Type</option>
+            <option *ngFor="let type of listOfType" [value]="type">{{ type }}</option>
+          </select>
+
+          <label for="color">Màu sắc:</label>
+          <select id="color" formControlName="color">
+            <option value="" >Select a Color</option>
+            <option *ngFor="let color of listOfColor" [value]="color">{{ color }}</option>
+          </select>
+        </div>
+
+        <div class="search-box">
+          <label for="transmission">Hộp số xe:</label>
+          <select id="transmission" formControlName="transmission">
+            <option value="">Select a Transmission</option>
+            <option *ngFor="let transmission of listOfTransmission" [value]="transmission">{{ transmission }}</option>
+          </select>
+        </div>
+
+        <div class="search-box">
+        <label for="seats">Số chỗ ngồi:</label>
+        <input type="number" id="seats" formControlName="seats" min="1" placeholder="VD: 4, 5, 7..." />
+      </div>
+
+      <div class="search-box">
+        <label for="available">Tình trạng xe:</label>
+        <select id="available" formControlName="available">
+          <option [ngValue]="null">-- Tất cả --</option>
+          <option [ngValue]="true">Sẵn sàng</option>
+          <option [ngValue]="false">Đã đặt</option>
+        </select>
+      </div>
+
+      <div class="search-box">
+      <label for="minPrice">Giá từ:</label>
+      <input type="number" id="minPrice" formControlName="minPrice" placeholder="Tối thiểu" min="1" />
+
+      <label for="maxPrice">Đến:</label>
+      <input type="number" id="maxPrice" formControlName="maxPrice" placeholder="Tối đa" min="1" />
+    </div>
+
+        <button class="search-btn" (click)="searchCar()">Tìm kiếm</button>
+      </div>
+
+      <!-- CARS LIST -->
+      <div class="cars-list">
+        <div class="car-card" *ngFor="let car of cars" [routerLink]="['/admin/car', car.id]" style="cursor: pointer;">
+          <nz-row class="car-row">
+            <div nz-col nzSpan="8" class="car-image-container">
+              <img *ngIf="car.processImg" [src]="car.processImg" alt="Car Image" 
+                   (error)="car.processImg='assets/default-car.jpg'">
+            </div>
+
+            <div nz-col nzSpan="16" class="car-info">
+              <h2 class="car-title">
+                {{car.brand}} - {{car.name}}
+              </h2>
+              <p class="car-description">{{car.description}}</p>
+              <hr>
+              <h5 class="car-details">
+                Giá xe: <b>${{car.price}}</b> - 
+                Màu sắc: <b>{{car.color}}</b> - 
+                Hộp số: <b>{{car.transmission}}</b> - 
+                Kiểu xe: <b>{{car.type}}</b> - 
+                Năm sản xuất: <b>{{car.year | date: 'yyyy'}}</b> - 
+                Trạng thái: <b>{{ car.available ? 'Sẵn sàng' : 'Đã đặt' }}</b>
+              </h5>
+            </div>
+          </nz-row>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

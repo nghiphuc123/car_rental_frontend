@@ -1,0 +1,138 @@
+<div class="car-form-container">
+  <nz-form [formGroup]="updateForm" nzLayout="vertical" (ngSubmit)="updateCar()">
+    <!-- Ảnh xe -->
+    <div class="image-container">
+      <div class="image-preview" *ngFor="let preview of imagePreviews">
+        <img [src]="preview" alt="Car Image" />
+      </div>
+    </div>
+
+
+    <!-- Input chọn ảnh (căn giữa) -->
+    <div class="input-container">
+      <!-- <label>Chọn ảnh xe:</label> -->
+      <input type="file" multiple (change)="onFilesSelected($event)" accept="image/*"/>
+    </div>
+
+
+    <!-- Chọn hãng xe -->
+<nz-form-item>
+  <nz-form-label>Hãng xe</nz-form-label>
+  <nz-form-control>
+    <nz-select formControlName="brand" nzPlaceHolder="Select a Brand">
+      <nz-option
+        *ngFor="let brand of brands"
+        [nzLabel]="brand.name"
+        [nzValue]="brand.id">
+      </nz-option>
+    </nz-select>
+  </nz-form-control>
+</nz-form-item>
+
+
+    <!-- Tên xe -->
+    <nz-form-item>
+      <nz-form-label>Tên xe</nz-form-label>
+      <nz-form-control>
+        <input nz-input formControlName="name" placeholder="Car Name" />
+      </nz-form-control>
+    </nz-form-item>
+
+    <!-- Loại nhiên liệu -->
+    <nz-form-item>
+      <nz-form-label>Loại nhiên liệu</nz-form-label>
+      <nz-form-control>
+        <nz-select formControlName="type" nzPlaceHolder="Select a Type">
+          <nz-option *ngFor="let type of listOfType" nzValue="{{ type }}" nzLabel="{{ type }}"></nz-option>
+        </nz-select>
+      </nz-form-control>
+    </nz-form-item>
+
+    <!-- Hộp số -->
+    <nz-form-item>
+      <nz-form-label>Hộp số</nz-form-label>
+      <nz-form-control>
+        <nz-select formControlName="transmission" nzPlaceHolder="Select Transmission">
+          <nz-option *ngFor="let transmission of listOfTransmission" nzValue="{{ transmission }}" nzLabel="{{ transmission }}"></nz-option>
+        </nz-select>
+      </nz-form-control>
+    </nz-form-item>
+
+    <!-- Màu sắc -->
+    <nz-form-item>
+      <nz-form-label>Màu xe</nz-form-label>
+      <nz-form-control>
+        <nz-select formControlName="color" nzPlaceHolder="Select Color">
+          <nz-option *ngFor="let color of listOfColor" nzValue="{{ color }}" nzLabel="{{ color }}"></nz-option>
+        </nz-select>
+      </nz-form-control>
+    </nz-form-item>
+
+    <!-- Năm sản xuất -->
+    <nz-form-item>
+      <nz-form-label>Năm sản xuất</nz-form-label>
+      <!-- <nz-form-label>Model Year</nz-form-label> -->
+      <nz-form-control>
+        <nz-date-picker formControlName="year" nzPicker="year" style="width: 100%"></nz-date-picker>
+      </nz-form-control>
+    </nz-form-item>
+
+    <!-- Giá xe -->
+    <nz-form-item>
+      <nz-form-label>Giá xe / Ngày</nz-form-label>
+      <nz-form-control>
+        <input nz-input formControlName="price" type="number" placeholder="Price" />
+      </nz-form-control>
+    </nz-form-item>
+
+        <!-- Số lượng -->
+    <nz-form-item>
+      <nz-form-label>Số lượng</nz-form-label>
+      <nz-form-control>
+        <input nz-input formControlName="quantity" type="number" placeholder="Số lượng" />
+      </nz-form-control>
+    </nz-form-item>
+
+        <!-- Giá xe -->
+    <nz-form-item>
+      <nz-form-label>Số chỗ ngồi</nz-form-label>
+      <nz-form-control [nzErrorTip]="seatsErrorTpl">
+        <input nz-input formControlName="seats" type="number" placeholder="Số chỗ ngồi" />
+        <ng-template #seatsErrorTpl let-control>
+          <ng-container *ngIf="control.hasError('min')">Số chỗ ngồi phải ít nhất là 1</ng-container>
+          <ng-container *ngIf="control.hasError('max')">Số chỗ ngồi không được vượt quá 60</ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+
+
+    <!-- Mô tả -->
+    <nz-form-item>
+      <nz-form-label>Mô tả</nz-form-label>
+      <nz-form-control>
+        <input nz-input formControlName="description" placeholder="Description" />
+      </nz-form-control>
+    </nz-form-item>
+
+    <!-- Trạng thái sẵn sàng -->
+    <!-- <nz-form-item>
+      <nz-form-control>
+        <label>
+          <input type="checkbox" formControlName="available" />
+          Xe có sẵn
+        </label>
+      </nz-form-control>
+    </nz-form-item> -->
+
+
+    <!-- Nút Cập nhật -->
+    <nz-form-item>
+      <nz-form-control>
+        <button nz-button nzType="primary" nzBlock class="update-button" (click)="updateCar()">
+          Update
+        </button>
+      </nz-form-control>
+    </nz-form-item>
+
+  </nz-form>
+</div>

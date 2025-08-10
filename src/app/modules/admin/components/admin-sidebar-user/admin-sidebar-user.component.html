@@ -1,0 +1,133 @@
+<div class="admin-layout">
+    <app-admin-sidebar></app-admin-sidebar>
+  
+    <div class="user-list">
+        <h2>Danh sách người dùng</h2>
+
+        <input 
+          type="text" 
+          placeholder="Tìm kiếm theo tên, email, vai trò..." 
+          [(ngModel)]="searchKeyword"
+          (ngModelChange)="onSearchChange()"
+          class="form-control"
+          style="width: 300px; margin-bottom: 15px;" />
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Họ tên</th>
+                    <th>Email</th>
+                    <th>Vai trò</th>
+                    <th>GPLX</th>
+                    <th>CMND</th>
+                    <th>Tác vụ</th>
+                </tr>
+            </thead>
+  
+            <tbody>
+                <tr *ngFor="let user of pagedUsers">
+                    <td>{{ user.id }}</td>
+                    <td>{{ user.name }}</td>
+                    <td>{{ user.email }}</td>
+                    <td>{{ user.userRole }}</td>
+                    <td>
+                      <img *ngIf="user.driverLicenseImage" 
+                          [src]="user.driverLicenseImage" 
+                          alt="GPLX" 
+                          width="80" height="50" 
+                          style="object-fit: cover; border-radius: 5px;" />
+                    </td>
+                    <td>
+                      <img *ngIf="user.identityCardImage" 
+                          [src]="user.identityCardImage" 
+                          alt="CMND" 
+                          width="80" height="50" 
+                          style="object-fit: cover; border-radius: 5px;" />
+                    </td>
+                    <td>
+                        <button class="btn-delete" (click)="deleteUser(user.id)">Xóa</button>
+                        <button class="btn-edit" (click)="openEditModal(user.id)">Sửa</button>
+                    </td>
+                </tr>
+                
+            </tbody>
+        </table>
+
+      <nz-pagination 
+        style="margin-top: 17px; text-align: center;" 
+        [nzPageSize]="pageSize"
+        [nzTotal]="filteredUsers.length"
+        [nzPageIndex]="currentPage"
+        (nzPageIndexChange)="onPageChange($event)">
+      </nz-pagination>
+
+    
+        
+    </div>
+  </div>
+  
+  <!-- Modal sửa user -->
+<div class="modal" *ngIf="isEditModalOpen">
+  <div class="modal-content">
+    <h3>Sửa thông tin người dùng</h3>
+
+    <form [formGroup]="editUserForm" (ngSubmit)="submitEditForm()">
+      <label>
+        Họ tên:
+        <input formControlName="name" type="text" />
+      </label>
+
+      <label>
+        Email:
+        <input formControlName="email" type="email" />
+      </label>
+
+      <label>
+        Số điện thoại:
+        <input formControlName="phone" type="text" />
+      </label>
+
+      <label>
+        Địa chỉ:
+        <input formControlName="address" type="text" />
+      </label>
+
+      <label>
+        Vai trò:
+        <select formControlName="userRole">
+          <option value="ADMIN">ADMIN</option>
+          <option value="CUSTOMER">CUSTOMER</option>
+        </select>
+      </label>
+
+      <label>
+        Ảnh GPLX:
+        <div *ngIf="editUserForm.value.driverLicenseImage">
+          <img 
+            [src]="editUserForm.value.driverLicenseImage" 
+            alt="GPLX" 
+            width="120" height="80"
+            style="object-fit: cover; border-radius: 5px;" />
+        </div>
+      </label>
+
+      <label>
+        Ảnh CMND/CCCD:
+        <div *ngIf="editUserForm.value.identityCardImage">
+          <img 
+            [src]="editUserForm.value.identityCardImage" 
+            alt="CMND" 
+            width="120" height="80"
+            style="object-fit: cover; border-radius: 5px;" />
+        </div>
+      </label>
+
+
+      <div class="modal-buttons">
+        <button type="submit" [disabled]="editUserForm.invalid">Lưu</button>
+        <button type="button" (click)="closeEditModal()">Hủy</button>
+      </div>
+    </form>
+  </div>
+</div>

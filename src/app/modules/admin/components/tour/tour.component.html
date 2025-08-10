@@ -1,0 +1,69 @@
+<div class="layout">
+  <app-admin-sidebar class="sidebar"></app-admin-sidebar>
+
+  <div class="content">
+    <div class="content-header">
+      <h2>Danh sách tour</h2>
+      <button class="add-btn" (click)="openModal()">+ Thêm tour</button>
+    </div>
+
+    <ul *ngIf="tours.length > 0; else noTours">
+      <li *ngFor="let tour of tours">
+        <h3>{{ tour.ten }}</h3>
+        <p>{{ tour.mota }}</p>
+        <p>Giá: {{ tour.gia }}</p>
+        <p>Số ngày: {{ tour.songay }}</p>
+        <p>Địa điểm khởi hành: {{ tour.diadiemkhoihanh }}</p>
+        <p>Thời gian khởi hành: {{ tour.ngaykhoihanh }}</p>
+        <button class="delete-btn" (click)="deleteTourById(tour.id)">Xóa</button>
+
+      </li>
+    </ul>
+
+    <ng-template #noTours>
+      <p>Không có tour nào.</p>
+    </ng-template>
+  </div>
+</div>
+
+<!-- Modal -->
+<!-- Modal -->
+<div class="modal" *ngIf="isModalOpen">
+  <div class="modal-content">
+    <span class="close" (click)="closeModal()">&times;</span>
+    <h2>Thêm tour mới</h2>
+<form (submit)="onSubmit()" enctype="multipart/form-data">
+  <label>Tên tour:</label>
+  <input name="ten" [(ngModel)]="newTour.ten" required />
+
+  <label>Mô tả:</label>
+  <textarea name="mota" [(ngModel)]="newTour.mota" required></textarea>
+
+  <label>Giá:</label>
+  <input type="number" name="gia" [(ngModel)]="newTour.gia" required />
+
+  <label>Số ngày:</label>
+  <input type="number" name="songay" [(ngModel)]="newTour.songay" required />
+
+  <label>Địa điểm khởi hành:</label>
+  <input name="diadiemkhoihanh" [(ngModel)]="newTour.diadiemkhoihanh" required />
+
+  <label>Thời gian khởi hành:</label>
+  <input type="date" name="ngaykhoihanh" [(ngModel)]="newTour.ngaykhoihanh" required />
+
+  <label>Hình ảnh:</label>
+  <input type="file" (change)="onImageSelected($event)" multiple />
+
+  <div class="image-preview">
+    <img *ngFor="let img of previewImages" [src]="img" alt="preview" />
+  </div>
+
+  <button type="submit">Tạo Tour</button>
+</form>
+
+
+
+
+  </div>
+</div>
+

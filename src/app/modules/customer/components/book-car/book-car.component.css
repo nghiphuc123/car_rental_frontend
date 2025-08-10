@@ -1,0 +1,404 @@
+.main-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 91vh;
+    background-color: #F8F8F8;
+    padding: 20px;
+  }
+  
+  .car-container {
+    max-width: 1000px;
+    width: 100%;
+  }
+  
+.car-card {
+  display: flex;
+  flex-wrap: wrap;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  padding: 20px;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.car-image-wrapper {
+  flex: 1 1 100%;
+}
+
+@media (min-width: 768px) {
+  .car-image-wrapper {
+    flex: 1 1 45%;
+  }
+
+  .car-info {
+    flex: 1 1 50%;
+  }
+}
+
+.car-image {
+  width: 100%;
+  height: 100%;
+  max-height: 260px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+}
+
+.car-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 10px 0;
+  gap: 12px;
+}
+
+.car-title {
+  font-size: 24px;
+  font-weight: bold;
+  color: #222;
+  /* margin-bottom: 10px; */
+}
+
+.car-description {
+  font-size: 15.5px;
+  color: #333;
+  line-height: 1.6;
+  text-align: justify;
+  word-break: break-word;
+  max-height: 160px;        /* hiển thị tối đa khoảng 5 dòng */
+  overflow: hidden;
+  position: relative;
+  transition: max-height 0.3s ease;
+}
+
+.car-description.expanded {
+  max-height: none; /* mở rộng toàn bộ */
+}
+
+
+
+.car-details-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.car-details-list li {
+  font-size: 15px;
+  margin-bottom: 6px;
+  color: #333;
+}
+
+.divider {
+  border: none;
+  height: 1px;
+  background-color: #eee;
+  margin: 15px 0;
+}
+
+  
+  .car-details {
+    font-size: 16px;
+    color: #444;
+  }
+
+  /* Thêm cho phần đánh giá bên phải */
+.average-rating-summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.average-star {
+  font-size: 16px;
+  color: #222;
+}
+  
+  .toggle-link {
+  color: #007BFF;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 14px;
+  display: inline-block;
+}
+
+h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.error-text {
+  color: red;
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+
+.booking-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 30px;
+  padding: 20px;
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-row label {
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #444;
+}
+
+.form-row input {
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.form-row input:focus {
+  border-color: #888;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.btn-book {
+  background-color: #000;
+  color: #fff;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.btn-book:hover {
+  background-color: #333;
+}
+
+  
+  .comment-section {
+  margin-top: 40px;
+  border-top: 1px solid #ccc;
+  padding-top: 20px;
+}
+
+.comment-box {
+  background: #ffffff;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+   box-sizing: border-box;
+}
+
+.comment-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.comment-user {
+  font-size: 16px;
+  color: #2c3e50;
+}
+
+.comment-date {
+  font-size: 13px;
+  color: #888;
+}
+
+.comment-content {
+  display: block;        /* đảm bảo là block */
+  width: 100%;           /* chiếm đủ ngang cha */
+  font-size: 15px;
+  line-height: 1.5;
+  color: #444;
+  word-wrap: break-word; /* ngắt từ nếu dài quá */
+}
+
+.no-comment {
+  font-style: italic;
+  color: #999;
+  padding: 16px;
+}
+
+.btn-comment {
+  width: 100%;
+  background-color: #4CAF50;
+  color: white;
+  padding: 6px 14px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.rating-section {
+  margin-top: 30px;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background-color: #f9f9f9;
+}
+
+.rating-form {
+  margin-bottom: 20px;
+}
+
+.rating-form select {
+  padding: 5px;
+  margin-right: 10px;
+}
+
+.rating-box {
+  padding: 10px;
+  border-top: 1px solid #ccc;
+  margin-top: 10px;
+}
+
+.rating-time {
+  color: #888;
+  font-size: 12px;
+}
+
+
+.modal-backdrop {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-container {
+  background: white;
+  padding: 1rem 2rem;
+  max-width: 600px;
+  width: 100%;
+  max-height: 80vh;
+  overflow-y: auto;
+  border-radius: 6px;
+  position: relative;
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  border: none;
+  background: transparent;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.rating-box {
+  border-bottom: 1px solid #ccc;
+  padding: 0.5rem 0;
+}
+
+.rating-time {
+  color: gray;
+  font-size: 0.85rem;
+}
+
+.rating-form label {
+  display: block;
+  margin-top: 10px;
+  font-weight: 600;
+}
+
+.rating-form textarea,
+.rating-form select {
+  width: 100%;
+  padding: 6px;
+  margin-top: 4px;
+  box-sizing: border-box;
+}
+
+.btn-open-modal {
+  margin-bottom: 10px;
+  padding: 6px 15px;
+  font-size: 1rem;
+}
+
+.car-image-slider {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.car-image-main {
+  width: 100%;
+  height: auto;
+  max-height: 300px;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.slider-buttons {
+  position: absolute;
+  top: 45%;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 10px;
+}
+
+.slider-buttons button {
+  background-color: rgba(0,0,0,0.5);
+  color: white;
+  font-size: 22px;
+  border: none;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  cursor: pointer;
+}
+
+.thumbnail-list {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.thumbnail-img {
+  width: 60px;
+  height: 45px;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: border 0.3s ease;
+}
+
+.thumbnail-img:hover,
+.thumbnail-img.active-thumb {
+  border: 2px solid #007BFF;
+}

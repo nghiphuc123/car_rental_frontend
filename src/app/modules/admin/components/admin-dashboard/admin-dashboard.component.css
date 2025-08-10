@@ -1,0 +1,203 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+}
+
+.container {
+    display: flex;
+}
+
+.sidebar {
+    width: 250px;
+    background-color: #333;
+    color: white;
+    padding: 20px;
+    height: 100vh;
+}
+
+.sidebar h2 {
+    color: white;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.sidebar nav ul {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar nav ul li {
+    margin: 10px 0;
+}
+
+.sidebar nav ul li a {
+    color: white;
+    text-decoration: none;
+    padding: 12px;
+    display: block;
+    border-radius: 5px;
+    transition: background 0.3s;
+}
+
+.sidebar nav ul li a:hover {
+    background-color: #ff9900;
+}
+
+.main-content {
+    flex-grow: 1;
+    padding: 20px;
+}
+
+/* 📌 Thiết kế card hiển thị thông tin xe */
+.car-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    margin-bottom: 18px;
+    padding: 18px;
+    transition: transform 0.2s ease-in-out;
+}
+
+.car-card:hover {
+    transform: scale(1.02);
+}
+
+/* 📌 Căn chỉnh ảnh cho đẹp */
+.car-card img {
+    width: 250px; /* Ảnh lớn hơn một chút */
+    height: 160px;
+    border-radius: 8px;
+    object-fit: cover; /* Giữ tỷ lệ ảnh, không bị méo */
+    margin-right: 24px;
+    box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.2); /* Thêm chút đổ bóng */
+}
+
+.car-info {
+    flex: 1;
+}
+
+.car-info h2 {
+    color: #108ee9;
+    cursor: pointer;
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.car-info p {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 8px;
+}
+
+.car-info h5 {
+    font-size: 14px;
+    color: #333;
+}
+
+.car-info b {
+    font-weight: 600;
+}
+
+
+.button-container {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.btn-delete {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 5px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-delete:hover {
+    background-color: #c82333;
+}
+
+.btn-update {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 5px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-update:hover {
+    background-color: #0056b3;
+}
+
+/* Checkbox chọn nhiều */
+.car-info input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-right: 10px;
+    accent-color: #007bff; /* Màu xanh dương khi được chọn */
+    cursor: pointer;
+}
+
+/* Nút xóa nhiều */
+.btn-delete-multiple {
+    background-color: #ff4d4f;
+    color: white;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 6px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn-delete-multiple:hover {
+    background-color: #d9363e;
+}
+
+.btn-delete-multiple:disabled {
+    background-color: #ccc;
+    color: #666;
+    cursor: not-allowed;
+}
+
+.car-checkbox {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 20px;
+  height: 20px;
+  accent-color: #007bff;
+  cursor: pointer;
+}
+
+
+.btn-select-all {
+  background-color: #17a2b8;
+  color: white;
+  border: none;
+  padding: 5px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-right: 10px;
+  transition: 0.3s;
+}
+
+.btn-select-all:hover {
+  background-color: #138496;
+}

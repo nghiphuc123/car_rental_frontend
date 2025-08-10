@@ -1,0 +1,119 @@
+/* Định dạng lại bảng */
+nz-table {
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+  }
+  
+  /* Header bảng */
+  thead th {
+    text-align: left;
+    background-color: #f0f5ff;
+    padding: 12px;
+    font-weight: 600;
+    font-size: 14px;
+    color: #003973;
+  }
+  
+  /* Dòng dữ liệu */
+  tbody td {
+    padding: 12px;
+    font-size: 13px;
+    vertical-align: middle;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  
+  /* Nút Chi tiết */
+  button {
+    padding: 4px 10px;
+    font-size: 13px;
+    color: #fff;
+    background-color: #15ce34;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out;
+  }
+  
+  button:hover {
+    background-color: #40a9ff;
+  }
+
+  /* Nút Chi tiết */
+button.btn-view {
+  padding: 4px 10px;
+  font-size: 13px;
+  color: #fff;
+  background-color: #15ce34;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-right: 5px;
+  transition: background-color 0.2s ease-in-out;
+}
+
+button.btn-view:hover {
+  background-color: #40a9ff;
+}
+
+/* ✅ Nút Hủy */
+button.btn-cancel {
+  padding: 4px 10px;
+  font-size: 13px;
+  color: #fff;
+  background-color: #ff4d4f;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out;
+}
+
+button.btn-cancel:hover {
+  background-color: #d9363e;
+}
+
+.status {
+  font-weight: bold;
+}
+
+.status.pending {
+  color: orange;
+}
+.status.approved {
+  color: green;
+}
+.status.rejected {
+  color: red;
+}
+.status.cancelled-by-user {
+  color: #ff9800;
+}
+.status.waiting-for-cancel {
+  color: #9c27b0;
+}
+.status.cancelled-by-admin {
+  color: #f44336;
+}
+  
+.filter-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 15px 0;
+  align-items: center;
+}
+
+.filter-wrapper label {
+  font-weight: 500;
+  margin-right: 5px;
+}
+
+.filter-wrapper input,
+.filter-wrapper select {
+  padding: 5px;
+  font-size: 13px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}

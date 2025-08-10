@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+</head>
+<body>
+    <div class="login-container">
+        <h2 class="login-title">Login</h2>
+        <form [formGroup]="loginForm" class="login-form">
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" formControlName="email" placeholder="Enter your email" required>
+                <!-- <span class="error-message" *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched">
+                    Email is required!
+                </span> -->
+            </div>
+        
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="password-wrapper">
+                    <input
+                    [type]="isPasswordVisible ? 'text' : 'password'"
+                    id="password"
+                    formControlName="password"
+                    placeholder="Enter your password"
+                    required
+                    />
+                    <button
+                    type="button"
+                    class="toggle-password-btn"
+                    (click)="isPasswordVisible = !isPasswordVisible"
+                    aria-label="Toggle password visibility"
+                    >
+                    {{ isPasswordVisible ? '🙈' : '👁️' }}
+                    </button>
+                </div>
+                </div>
+
+        
+            <button type="submit" class="login-button" (click)="login()">Login</button>
+
+            <!-- Google Login Button -->
+            <button type="button" class="google-login-button" (click)="loginWithGoogle()">
+                <img src="https://developers.google.com/identity/images/g-logo.png" alt="Google Logo" class="google-icon">
+                Đăng nhập bằng Google
+            </button>
+
+            <!-- Nút chuyển sang đăng ký -->
+                <div class="register-link">
+                <p>Chưa có tài khoản?
+                    <a routerLink="/register">Đăng ký ngay</a>
+                </p>
+                </div>
+
+        </form>
+        
+    </div>
+</body>
+</html>

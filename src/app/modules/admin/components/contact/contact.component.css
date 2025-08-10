@@ -1,0 +1,169 @@
+/* Layout tổng thể */
+.admin-layout {
+  display: flex;
+  min-height: 100vh;
+  background-color: #f5f6fa;
+}
+
+/* Sidebar cố định (component tự xử lý chiều rộng) */
+app-admin-sidebar {
+  /* width: 240px; */
+  flex-shrink: 0;
+  background-color: #1e293b; /* màu đậm */
+  color: white;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+}
+
+/* Nội dung bên phải */
+.admin-content {
+  flex-grow: 1;
+  padding: 30px;
+  overflow-x: auto;
+}
+
+/* Tiêu đề */
+.admin-content h2 {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: #1e293b;
+}
+
+/* Bảng hiển thị danh sách */
+.contact-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.contact-table th,
+.contact-table td {
+  padding: 14px 16px;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.contact-table th {
+  background-color: #f1f5f9;
+  color: #334155;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.contact-table td {
+  font-size: 14px;
+  color: #475569;
+}
+
+.contact-table tbody tr:hover {
+  background-color: #f9fafb;
+  transition: background-color 0.2s ease;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .admin-layout {
+    flex-direction: column;
+  }
+
+  app-admin-sidebar {
+    width: 100%;
+    height: auto;
+    position: relative;
+  }
+
+  .admin-content {
+    padding: 20px;
+  }
+
+  .contact-table {
+    font-size: 12px;
+  }
+
+  .contact-table th,
+  .contact-table td {
+    padding: 10px;
+  }
+}
+
+/* Nút tác vụ chung */
+.contact-table button {
+  padding: 6px 12px;
+  margin-right: 6px;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+/* Nút "Liên hệ" – màu xanh dương */
+.contact-table button:first-child {
+  background-color: #3b82f6;
+  color: white;
+}
+
+.contact-table button:first-child:hover {
+  background-color: #2563eb;
+}
+
+/* Nút "Xóa" – màu đỏ */
+.contact-table button:last-child {
+  background-color: #ef4444;
+  color: white;
+}
+
+.contact-table button:last-child:hover {
+  background-color: #dc2626;
+}
+
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.modal {
+  background: white;
+  padding: 24px;
+  border-radius: 10px;
+  width: 400px;
+  max-width: 90%;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+.modal input,
+.modal textarea {
+  width: 100%;
+  margin: 8px 0;
+  padding: 8px;
+  box-sizing: border-box;
+  font-size: 14px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.modal button {
+  padding: 6px 16px;
+  font-size: 14px;
+  cursor: pointer;
+}

@@ -1,0 +1,84 @@
+  <nz-spin [nzSpinning]="isSpinning" [nzSize]="'large'" nzTip="Working...">
+    <div class="filter-wrapper">
+  <label>Từ ngày:</label>
+  <input type="date" [(ngModel)]="filter.fromDate" (change)="applyFilters()" />
+
+  <label>Đến ngày:</label>
+  <input type="date" [(ngModel)]="filter.toDate" (change)="applyFilters()" />
+
+  <label>Số ngày:</label>
+  <input type="number" [(ngModel)]="filter.days" (input)="applyFilters()" min="1" />
+
+  <label>Số lượng:</label>
+  <input type="number" [(ngModel)]="filter.quantity" (input)="applyFilters()" min="1" />
+
+
+  <label>Trạng thái:</label>
+  <select [(ngModel)]="filter.status" (change)="applyFilters()">
+    <option value="">Tất cả</option>
+    <option value="PENDING">Chờ xác nhận</option>
+    <option value="APPROVED">Đã chấp nhận</option>
+    <option value="REJECTED">Đã từ chối</option>
+    <option value="CANCELLED_BY_USER">Bạn đã hủy</option>
+    <option value="WAITING_FOR_CANCEL_APPROVAL">Chờ duyệt yêu cầu hủy</option>
+    <option value="CANCELLED_BY_ADMIN">Quản trị viên đã hủy</option>
+  </select>
+
+  <button (click)="resetFilters()">Xóa lọc</button>
+</div>
+
+    <nz-table #basicTable [nzData]="filteredBookings" [nzPageSize]="20" [nzShowPagination]="false">
+
+      <thead>
+        <tr>
+          <th style="font-weight: bolder; color: #003973;">Ngày tạo</th>
+          <th style="font-weight: bolder; color: #003973;">Từ ngày</th>
+          <th style="font-weight: bolder; color: #003973;">Đến ngày</th>
+          <th style="font-weight: bolder; color: #003973;">Số ngày</th>
+          <th style="font-weight: bolder; color: #003973;">Số lượng</th>
+          <th style="font-weight: bolder; color: #003973;">Tên xe</th>
+          <th style="font-weight: bolder; color: #003973;">Đơn giá</th>
+          <th style="font-weight: bolder; color: #003973;">Giá</th>
+          <th style="font-weight: bolder; color: #003973;">Trạng thái</th>
+          <th style="font-weight: bolder; color: #003973;">Chi tiết</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let booking of basicTable.data">
+          <td>{{ booking.createdDate | date: 'dd/MM/yyyy HH:mm:ss'  }}</td>
+          <td>{{ booking.fromDate | date: 'dd/MM/yyyy HH:mm:ss' }}</td>
+          <td>{{ booking.toDate | date: 'dd/MM/yyyy HH:mm:ss' }}</td>
+          <td>{{ booking.days }}</td>
+          <td>{{ booking.quantity }}</td>
+          <td>{{ booking.carName }}</td>
+          <td>{{ booking.unitPrice | currency:'VND' }}</td>
+          <td>{{ booking.price | currency }}</td>
+          <td>
+            <span class="status"
+              [ngClass]="{
+                'pending': booking.bookCarStatus === 'PENDING',
+                'approved': booking.bookCarStatus === 'APPROVED',
+                'rejected': booking.bookCarStatus === 'REJECTED',
+                'cancelled-by-user': booking.bookCarStatus === 'CANCELLED_BY_USER',
+                'waiting-for-cancel': booking.bookCarStatus === 'WAITING_FOR_CANCEL_APPROVAL',
+                'cancelled-by-admin': booking.bookCarStatus === 'CANCELLED_BY_ADMIN'
+              }">
+          {{ getStatusText(booking.bookCarStatus) }}
+        </span>
+
+          </td>
+
+          <td>
+            <button class="btn-view" [routerLink]="['/customer/details', booking.id | number]">
+              Chi tiết
+            </button>
+
+            <!-- ✅ Chỉ hiện nút Hủy nếu đơn đang chờ xác nhận -->
+            <button class="btn-cancel" *ngIf="booking.bookCarStatus === 'PENDING'" (click)="cancelBooking(booking.id)">
+              Hủy
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </nz-table>
+  </nz-spin>

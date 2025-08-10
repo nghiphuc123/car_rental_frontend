@@ -1,0 +1,109 @@
+.custom-navbar {
+  background-color: #003973;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  height: 56px;
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.2);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.navbar-title a {
+  color: white !important;
+  margin-left: 10px;
+  font-size: 20px;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: 0.03em;
+}
+
+.nav-links a,
+.nav-links nz-select {
+  color: white;
+  margin-left: 20px;
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links nz-select:hover {
+  color: #1db954; /* màu xanh nổi bật khi hover */
+}
+
+.nav-link {
+  cursor: pointer;
+  color: white;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  /* gap: 6px; */
+  font-size: 15px;
+  margin-left: 10px;
+  user-select: none;
+}
+
+.nav-brand-dropdown {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+  color: white;
+  font-weight: 600;
+  font-size: 15px;
+  user-select: none;
+}
+
+/* Dropdown list: ẩn + hiệu ứng mở */
+.nav-brand-dropdown .brand-list {
+  display: block;
+  position: absolute;
+  top: 80%;
+  left: 0;
+  background-color: #004a99;
+  border-radius: 8px;
+  min-width: 180px;
+  padding: 10px 0;
+  margin: 0;
+  box-shadow: 0 10px 20px rgb(0 0 0 / 0.25);
+  z-index: 10000;
+
+  opacity: 0;
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  pointer-events: none;
+}
+
+.nav-brand-dropdown:hover .brand-list {
+  opacity: 1;
+  transform: scaleY(1);
+  pointer-events: auto;
+}
+
+.brand-list li {
+  padding: 12px 25px;
+  color: white;
+  white-space: nowrap;
+  font-weight: 500;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  user-select: none;
+}
+
+.brand-list li:hover {
+  background-color: #1db954;
+  color: white;
+  cursor: pointer;
+}
+
+/* Mũi tên nhỏ bên cạnh chữ */
+.nav-link i {
+  font-size: 12px;
+  color: white;
+  transition: transform 0.3s ease;
+}
+
+.nav-brand-dropdown:hover .nav-link i {
+  transform: rotate(180deg);
+}

@@ -1,0 +1,247 @@
+<div class="main-content">
+  <ng-container *ngIf="car">
+
+    <!-- Đánh giá trung bình lên trên -->
+
+
+    <div class="car-container">
+      <div class="car-card">
+        <div class="car-image-wrapper">
+          <div class="car-image-slider">
+            <img [src]="processedImgs[currentImageIndex]" alt="Ảnh xe" class="car-image-main" />
+            <div class="slider-buttons" *ngIf="processedImgs.length > 1">
+              <button (click)="prevImage()">❮</button>
+              <button (click)="nextImage()">❯</button>
+            </div>
+            <div class="thumbnail-list" *ngIf="processedImgs.length > 1">
+              <img
+                *ngFor="let img of processedImgs; let i = index"
+                [src]="img"
+                [class.active-thumb]="i === currentImageIndex"
+                (click)="currentImageIndex = i"
+                class="thumbnail-img"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="car-info">
+          <h2 class="car-title">{{ car.brand }} - {{ car.name }}</h2>
+          <!-- <p class="car-description">{{ car.description }}</p> -->
+          <p class="car-description" [ngClass]="{ 'expanded': showFullDescription }">
+            {{ car.description }}
+          </p>
+          <a (click)="toggleDescription()" class="toggle-link">
+            {{ showFullDescription ? 'Thu gọn ▲' : 'Xem thêm ▼' }}
+          </a>
+          <hr class="divider" />
+          <ul class="car-details-list">
+            <li><strong>Giá:</strong> {{ car.price | number }} VNĐ</li>
+            <li><strong>Màu sắc:</strong> {{ car.color }}</li>
+            <li><strong>Hộp số:</strong> {{ car.transmission }}</li>
+            <li><strong>Kiểu xe:</strong> {{ car.type }}</li>
+            <li><strong>Số chỗ:</strong> {{ car.seats }}</li>
+            <li><strong>Năm sản xuất:</strong> {{ car.year | date: 'yyyy' }}</li>
+          </ul>
+              <div class="average-rating-summary">
+              </div>
+            </div>
+            <h3>Đánh giá trung bình</h3>
+            <p *ngIf="averageStar > 0" class="average-star">
+              ⭐ <strong>{{ averageStar | number:'1.1-1' }}</strong> / 5
+            </p>
+            
+            <p *ngIf="ratings.length === 0">Chưa có đánh giá nào cho xe này.</p>
+            
+          </div>
+
+                <div class="open-rating-modal-wrapper" style="margin-top: 20px; text-align: center;">
+        <button (click)="showRatingModal = true" class="btn-open-modal">
+          Xem đánh giá & Đánh giá xe
+        </button>
+      </div>
+      <form class="booking-form" [formGroup]="validateForm" (ngSubmit)="bookACar(validateForm.value)">
+        <div class="form-row">
+          <label for="fromDate">Từ ngày:</label>
+          <input type="date" id="fromDate" name="fromDate" formControlName="fromDate" />
+          <div *ngIf="validateForm.get('fromDate')?.touched && validateForm.get('fromDate')?.invalid" class="error-text">
+            Vui lòng chọn ngày bắt đầu.
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="toDate">Đến ngày:</label>
+          <input type="date" id="toDate" name="toDate" formControlName="toDate" />
+          <div *ngIf="validateForm.get('toDate')?.touched && validateForm.get('toDate')?.invalid" class="error-text">
+            Vui lòng chọn ngày kết thúc.
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="quantity">Số lượng xe:</label>
+          <input
+            type="number"
+            id="quantity"
+            name="quantity"
+            formControlName="quantity"
+            min="1"
+            [max]="car?.quantity || 1"
+          />
+          <small>Số xe còn lại: {{ car?.quantity }}</small>
+          <div class="error-text" *ngIf="validateForm.get('quantity')?.touched && validateForm.get('quantity')?.hasError('min')">
+            Số lượng phải lớn hơn 0.
+          </div>
+          <div class="quantity-warning" *ngIf="quantityExceeds">
+            Số lượng bạn chọn vượt quá số xe còn lại!
+          </div>
+        </div>
+
+        <!-- Checkbox xác định ai là người lái -->
+        <label>
+          <input type="radio" formControlName="isSelfDriving" [value]="true" /> Tự lái
+        </label>
+        <label>
+          <input type="radio" formControlName="isSelfDriving" [value]="false" /> Có tài xế
+        </label>
+
+        <!-- Nhắc nhở bên dưới -->
+        <span style="font-size: 13px; color: gray; display: block; margin-top: 5px;">
+          Nếu bạn không phải là người lái, vui lòng tích vào ô có tài xế. Người lái sẽ cần mang theo GPLX và CMND tại cửa hàng khi nhận xe.
+        </span>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-book" [disabled]="validateForm.invalid">Đặt xe</button>
+        </div>
+
+        <div class="contract-terms">
+          <label>
+            <input type="checkbox" formControlName="agreed" />
+            Tôi đồng ý với <a (click)="openTerms()">điều khoản thuê xe</a>.
+          </label>
+          <div class="error-text" *ngIf="validateForm.get('agreed')?.touched && validateForm.get('agreed')?.invalid">
+            Bạn cần đồng ý với điều khoản để tiếp tục.
+          </div>
+        </div>
+      </form>
+
+      <!-- Comment Section (giữ nguyên) -->
+      <div class="comment-section">
+        <h3>Bình luận</h3>
+        <div *ngIf="comments.length > 0; else noComments">
+          <div *ngFor="let comment of comments" class="comment-box">
+            <div class="comment-header">
+              <span class="comment-user">
+                <strong>{{ comment.user?.name || 'Ẩn danh' }}</strong>
+              </span>
+              <span class="comment-date">
+                {{ comment.createdAt | date: 'dd/MM/yyyy HH:mm' }}
+              </span>
+            </div>
+            <p style="width: 100%;" class="comment-content">{{ comment.content }}</p>
+          </div>
+        </div>
+
+        <ng-template #noComments>
+          <p>Chưa có bình luận nào cho xe này.</p>
+        </ng-template>
+
+        <hr class="divider" />
+
+        <form [formGroup]="commentForm" (ngSubmit)="submitComment()">
+          <textarea
+            style="width: 100%;"
+            formControlName="content"
+            rows="3"
+            placeholder="Viết bình luận..."
+            class="comment-textarea"
+          ></textarea>
+          <button class="btn-comment" type="submit" [disabled]="commentForm.invalid">Gửi bình luận</button>
+        </form>
+      </div>
+
+      <!-- Nút mở modal đánh giá đặt ở cuối nội dung -->
+
+    </div>
+  </ng-container>
+</div>
+
+<!-- Modal đánh giá đặt ngoài main-content -->
+<div class="modal-backdrop" *ngIf="showRatingModal">
+  <div class="modal-container">
+    <h3>Đánh giá xe {{ car?.brand }} - {{ car?.name }}</h3>
+
+    <button class="modal-close-btn" (click)="showRatingModal = false">X</button>
+
+    <!-- Trung bình sao trong modal (có thể giữ hoặc bỏ tùy bạn) -->
+    <p *ngIf="averageStar > 0" class="average-star">
+      Đánh giá trung bình: <strong>{{ averageStar | number:'1.1-1' }}</strong>
+    </p>
+    <p *ngIf="ratings.length === 0">Chưa có đánh giá nào cho xe này.</p>
+
+    <!-- Form đánh giá -->
+    <form [formGroup]="ratingForm" (ngSubmit)="submitRating()" class="rating-form">
+      <label for="star">Chọn số sao:</label>
+      <select id="star" formControlName="star" required>
+        <option value="">--Chọn--</option>
+        <option *ngFor="let s of [1, 2, 3, 4, 5]" [value]="s">{{ s }} ⭐</option>
+      </select>
+
+      <label for="content">Nội dung đánh giá (không bắt buộc):</label>
+      <textarea
+        id="content"
+        formControlName="content"
+        rows="3"
+        placeholder="Viết cảm nhận của bạn..."
+      ></textarea>
+
+      <button type="submit" [disabled]="ratingForm.invalid">Gửi đánh giá</button>
+    </form>
+
+    <hr />
+
+    <!-- Danh sách đánh giá -->
+    <div *ngFor="let r of ratings" class="rating-box">
+      <div>
+        <strong>{{ r.user?.name || 'Ẩn danh' }}</strong>
+        <span class="rating-time"> • {{ r.createdAt | date: 'dd/MM/yyyy HH:mm' }}</span>
+      </div>
+      <div>Số sao: {{ r.score }}</div>
+      <div *ngIf="r.content">{{ r.content }}</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Modal Điều khoản thuê xe -->
+<div class="modal-backdrop" *ngIf="showTermsModal">
+  <div class="modal-container">
+    <h3>Điều khoản thuê xe</h3>
+    <button class="modal-close-btn" (click)="showTermsModal = false">X</button>
+
+    <div class="contract-info">
+      <h4>Thông tin người thuê</h4>
+      <p><strong>Họ tên:</strong> {{ userInfo?.name }}</p>
+      <p><strong>Email:</strong> {{ userInfo?.email }}</p>
+      <p><strong>Số điện thoại:</strong> {{ userInfo?.phone }}</p>
+      <p><strong>Địa chỉ:</strong> {{ userInfo?.address }}</p>
+
+      <hr />
+
+      <h4>Thông tin bên cho thuê</h4>
+      <p><strong>Công ty:</strong> Công ty TNHH Dịch Vụ Thuê Xe ABC</p>
+      <p><strong>Email:</strong> contactabc-rental.com</p>
+      <p><strong>Điện thoại:</strong> 0123 456 789</p>
+      <p><strong>Địa chỉ:</strong> 123 Đường Lý Thường Kiệt, Q.10, TP.HCM</p>
+
+      <hr />
+
+      <h4>Điều khoản chi tiết</h4>
+      <ul>
+        <li>Người thuê phải trả xe đúng thời hạn, đúng hiện trạng ban đầu.</li>
+        <li>Mọi hư hỏng do lỗi người thuê sẽ phải chịu trách nhiệm bồi thường.</li>
+        <li>Không sử dụng xe vào mục đích phạm pháp hoặc đua xe.</li>
+        <li>Phải thanh toán đầy đủ trước khi nhận xe.</li>
+        <li>Trường hợp hủy đặt xe, cần thông báo trước 24h.</li>
+      </ul>
+    </div>
+  </div>
+</div>

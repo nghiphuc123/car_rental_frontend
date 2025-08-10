@@ -1,0 +1,82 @@
+<form [formGroup]="signupForm" nz-form class="form-signup" (ngSubmit)="register()">
+  <nz-form-item>
+    <nz-form-label [nzSpan]="5" nzRequired>Email</nz-form-label>
+      <nz-form-control [nzSpan]="17" [nzErrorTip]="signupForm.get('email')?.errors?.['required'] ? 'Email không được để trống' : 'Email không hợp lệ'">
+    <input nz-input formControlName="email" placeholder="Nhập Email" />
+  </nz-form-control>
+  </nz-form-item>
+
+  <nz-form-item>
+    <nz-form-label [nzSpan]="5" nzRequired>Password</nz-form-label>
+      <nz-form-control [nzSpan]="17" [nzErrorTip]="
+        signupForm.get('password')?.errors?.['required'] ? 'Mật khẩu không được để trống' :
+        signupForm.get('password')?.errors?.['minlength'] ? 'Mật khẩu phải từ 6 ký tự' : ''">
+        <input nz-input type="password" formControlName="password" placeholder="Nhập mật khẩu" />
+      </nz-form-control>
+  </nz-form-item>
+
+  <nz-form-item>
+    <nz-form-label [nzSpan]="5" nzRequired>Name</nz-form-label>
+    <nz-form-control [nzSpan]="17" nzErrorTip="Please input your name!">
+      <input nz-input formControlName="name" placeholder="Nhập tên" required />
+    </nz-form-control>
+  </nz-form-item>
+
+  <nz-form-item>
+    <nz-form-label [nzSpan]="5" nzRequired>Address</nz-form-label>
+    <nz-form-control [nzSpan]="17" nzErrorTip="Please input your address!">
+      <input nz-input formControlName="address" placeholder="Nhập địa chỉ" required />
+    </nz-form-control>
+  </nz-form-item>
+
+  <nz-form-item>
+    <nz-form-label [nzSpan]="5" nzRequired>Phone</nz-form-label>
+     <nz-form-control [nzSpan]="17" [nzErrorTip]="
+      signupForm.get('phone')?.errors?.['required'] ? 'Số điện thoại không được để trống' :
+      signupForm.get('phone')?.errors?.['pattern'] ? 'Số điện thoại không hợp lệ' : ''">
+      <input nz-input formControlName="phone" placeholder="Nhập số điện thoại" />
+    </nz-form-control>
+  </nz-form-item>
+
+  <!-- <nz-form-item>
+    <nz-form-label [nzSpan]="5" nzRequired>Hình thức thuê</nz-form-label>
+    <nz-form-control [nzSpan]="17">
+      <label>
+        <input type="radio" [value]="true" formControlName="isSelfDrive" /> Tự lái
+      </label>
+      <label style="margin-left: 20px;">
+        <input type="radio" [value]="false" formControlName="isSelfDrive" /> Có tài xế
+      </label>
+    </nz-form-control>
+  </nz-form-item> -->
+
+  <!-- <nz-form-item *ngIf="signupForm.get('isSelfDrive')?.value === true">
+    <nz-form-label [nzSpan]="5" nzRequired>Ảnh GPLX</nz-form-label>
+    <nz-form-control [nzSpan]="17">
+      <input type="file" (change)="onFileChange($event, 'gplx')" accept="image/*" />
+    </nz-form-control>
+  </nz-form-item>
+
+  <nz-form-item *ngIf="signupForm.get('isSelfDrive')?.value === true">
+    <nz-form-label [nzSpan]="5" nzRequired>Ảnh CMND/CCCD</nz-form-label>
+    <nz-form-control [nzSpan]="17">
+      <input type="file" (change)="onFileChange($event, 'cmnd')" accept="image/*" />
+    </nz-form-control>
+  </nz-form-item> -->
+
+
+
+  <nz-form-item>
+    <nz-form-control [nzSpan]="17" [nzOffset]="5">
+      <button nz-button nzType="primary" type="submit" [disabled]="!signupForm.valid">Đăng ký</button>
+    </nz-form-control>
+  </nz-form-item>
+
+  <nz-form-item>
+    <nz-form-control [nzSpan]="17" [nzOffset]="5">
+      <button nz-button nzType="default" (click)="goToLogin()" class="btn-login-link">
+        Đã có tài khoản? Đăng nhập
+      </button>
+    </nz-form-control>
+  </nz-form-item>
+</form>

@@ -1,0 +1,174 @@
+<section class="banner">
+  <div class="banner-overlay">
+    <div class="banner-content">
+      <h1>Thuê Xe Chuyên Nghiệp & Uy Tín</h1>
+      <p>Đặt xe nhanh chóng, giá tốt, chất lượng đảm bảo trên toàn quốc.</p>
+      <a routerLink="/cars" class="btn btn-primary">Khám phá ngay</a>
+    </div>
+  </div>
+</section>
+
+<div class="filter-container">
+  <label for="filterSelect">Lọc tình trạng:</label>
+  <select id="filterSelect" [(ngModel)]="filterAvailability" (change)="updatePagedCars()">
+    <option value="all">Tất cả</option>
+    <option value="available">Còn xe</option>
+    <option value="unavailable">Hết xe</option>
+  </select>
+</div>
+
+
+
+<div class="container">
+  <div class="car-list">
+    <div *ngFor="let car of pagedCars" class="car-card">
+      <div class="car-image" *ngIf="car.processedImgs && car.processedImgs.length > 0">
+        <img [src]="car.processedImgs[0]" alt="Ảnh xe" />
+      </div>
+
+
+      <div class="car-info">
+        <h3>{{ car.brand }} {{ car.name }}</h3>
+        <!-- <p>Quận 1</p> -->
+        <div class="price">
+          Giá thuê / ngày:<div>{{ car.price | number }} VNĐ</div>
+        </div>
+        <div class="tags">
+          <span>Kiểu xe: {{ car.type }}</span>
+          <span>Hộp số: {{ car.transmission }}</span>
+          <span>Màu săc: {{ car.color }}</span>
+          <span>Số chỗ: {{ car.seats }}</span>
+          <span>Số lượng hiện có: {{ car.quantity }}</span>
+          <span>Tình trạng: {{ car.available ? 'Còn xe' : 'Hết xe' }}</span>
+        </div>
+        <button
+          style="text-align: center;"
+          class="btn btn-book"
+          (click)="handleBook(car.id)">
+          Đặt ngay
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<nz-pagination
+  style="text-align: center; margin-top: 20px;"
+  [nzPageIndex]="currentPage"
+  [nzPageSize]="pageSize"
+  [nzTotal]="cars.length"
+  (nzPageIndexChange)="onPageChange($event)">
+</nz-pagination>
+
+
+<section class="brand-section">
+  <h2>Chọn xe theo hãng</h2>
+  <div class="brand-slider-wrapper">
+    <button class="slider-btn" (click)="scrollBrands('left')">❮</button>
+
+    <div class="brand-slider" #brandSlider>
+      <div class="brand-list">
+        <div class="brand-card" *ngFor="let brand of brands" (click)="goToBrandDetail(brand.id)" style="cursor: pointer;">
+          <img [src]="brand.processedImg" alt="{{ brand.name }}" class="brand-image" />
+          <p class="brand-name">{{ brand.name }}</p>
+        </div>
+      </div>
+    </div>
+
+    <button class="slider-btn" (click)="scrollBrands('right')">❯</button>
+  </div>
+</section>
+
+
+
+<!-- <div class="tour-list">
+  <div class="tour-card" *ngFor="let tour of tours">
+<div class="tour-image-wrapper">
+  <img *ngIf="tour.images && tour.images.length > 0"
+       [src]="tour.images[imageIndexes[tour.id] || 0]"
+       alt="Ảnh tour"
+       style="width: 300px; height: 200px; object-fit: cover;" />
+</div> -->
+
+
+
+
+
+    <!-- <div class="tour-info">
+      <h3>{{ tour.ten }}</h3>
+      <p>{{ tour.mota }}</p>
+      <p><strong>Giá:</strong> {{ tour.gia | currency:'VND' }}</p>
+      <p><strong>Thời gian:</strong> {{ tour.songay }} ngày</p>
+      <p><strong>Khởi hành:</strong> {{ tour.ngaykhoihanh }}</p>
+      <p><strong>Địa điểm:</strong> {{ tour.diadiemkhoihanh }}</p>
+    </div>
+  </div>
+</div> -->
+
+
+
+<div class="contact-map-container">
+  <!-- <iframe class="map" src="https://www.google.com/maps/embed?..."></iframe> -->
+
+  <div class="contact-map-container">
+    <div class="map-wrapper">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3547.354515261726!2d106.67525717451676!3d10.738002459902361!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752f62a90e5dbd%3A0x674d5126513db295!2zVHLGsOG7nW5nIMSQ4bqhaSBo4buNYyBDw7RuZyBuZ2jhu4cgU8OgaSBHw7Ju!5e1!3m2!1svi!2s!4v1746010572478!5m2!1svi!2s" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  
+    <form class="contact-form" (ngSubmit)="submitContact()" #contactForm="ngForm">
+      <h2>Liên hệ với chúng tôi</h2>
+    
+      <label for="name">Họ và tên</label>
+      <input type="text" id="name" name="name" [(ngModel)]="contact.name" placeholder="Nhập họ tên của bạn" required>
+    
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" [(ngModel)]="contact.email" placeholder="Nhập email" required>
+    
+      <label for="noidung">Nội dung</label>
+      <textarea id="noidung" name="noidung" [(ngModel)]="contact.noidung" rows="5" placeholder="Bạn cần hỗ trợ gì?" required></textarea>
+    
+      <button type="submit" class="btn btn-primary" [disabled]="!contactForm.valid">Gửi liên hệ</button>
+    
+      <p *ngIf="contactSuccess" class="success">{{ contactSuccess }}</p>
+    </form>
+  </div>
+
+
+  
+</div>
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>CarRental</h3>
+        <p>Thuê xe nhanh chóng, uy tín và chuyên nghiệp toàn quốc.</p>
+      </div>
+      <div>
+        <h4>Liên kết</h4>
+        <ul>
+          <li><a routerLink="/home">Trang chủ</a></li>
+          <li><a routerLink="/cars">Danh sách xe</a></li>
+          <li><a routerLink="/bookings">Đặt xe</a></li>
+          <li><a routerLink="/profile">Tài khoản</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Liên hệ</h4>
+        <p>180 Cao Lỗ, Phường 4, Quận 8, Hồ Chí Minh, Việt Nam</p>
+        <p>02838505520</p>
+        <p>nghipro1417gmail.com</p>
+      </div>
+      <div>
+        <h4>Theo dõi</h4>
+        <div class="socials">
+          <img src="assets/icons/facebook.svg" alt="Facebook">
+          <img src="assets/icons/instagram.svg" alt="Instagram">
+          <img src="assets/icons/twitter.svg" alt="Twitter">
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 CarRental. All rights reserved.</p>
+    </div>
+  </div>
+</footer> 

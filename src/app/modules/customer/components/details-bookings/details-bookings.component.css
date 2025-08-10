@@ -1,0 +1,113 @@
+.booking-container {
+  display: flex;
+  flex-direction: column;
+  gap: 30px; /* Tăng khoảng cách tổng thể */
+  max-width: 1200px;
+  margin: 30px auto; /* Thêm margin trên dưới */
+  padding: 20px; /* Thêm padding cho container */
+  border: 1px solid #f0f0f0; /* Thêm border nhẹ */
+  border-radius: 8px; /* Bo tròn góc container */
+  background-color: #fff; /* Màu nền trắng */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06); /* Thêm bóng đổ nhẹ */
+}
+
+.booking-form {
+  display: flex;
+  flex-direction: column;
+  gap: 25px; /* Tăng khoảng cách giữa các phần tử trong form */
+}
+
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); /* Tăng kích thước tối thiểu của cột */
+  gap: 25px; /* Tăng khoảng cách giữa các cột */
+}
+
+.booking-info, .car-info {
+  display: flex;
+  flex-direction: column;
+  gap: 18px; /* Tăng khoảng cách giữa các item trong info box */
+  padding: 20px; /* Tăng padding bên trong info box */
+  border: 1px solid #e6e6e6;
+  border-radius: 6px; /* Bo tròn góc info box */
+  background-color: #f9f9f9; /* Màu nền nhạt cho info box */
+}
+
+h2 {
+  font-size: 2rem; /* Tăng kích thước tiêu đề chính */
+  color: #003973;
+  margin-bottom: 20px;
+  text-align: center; /* Căn giữa tiêu đề chính */
+}
+
+h3 {
+  font-size: 1.6rem; /* Tăng kích thước tiêu đề phụ */
+  color: #003973;
+  margin-top: 0;
+  margin-bottom: 15px;
+}
+
+nz-form-item {
+  margin-bottom: 15px;
+}
+
+nz-form-label {
+  font-weight: 500; /* Làm đậm vừa phải label */
+  color: #333; /* Màu chữ đậm hơn cho label */
+}
+
+nz-form-control {
+  margin-top: 8px;
+}
+
+input[nz-input], textarea[nz-input] {
+  width: 100%;
+  padding: 10px 14px; /* Tăng padding cho input và textarea */
+  border-radius: 6px;
+  border: 1px solid #d9d9d9;
+  font-size: 1rem; /* Tăng kích thước chữ trong input */
+}
+
+textarea[nz-input] {
+  resize: vertical;
+  min-height: 80px; /* Đặt chiều cao tối thiểu cho textarea */
+}
+
+.submit-btn {
+  width: 100%;
+  text-align: right;
+  margin-top: 30px;
+}
+
+button[nz-button] {
+  padding: 12px 24px; /* Tăng padding cho nút */
+  background-color: #1890ff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem; /* Tăng kích thước chữ trong nút */
+  transition: background-color 0.3s ease; /* Thêm hiệu ứng hover mượt mà */
+}
+
+button[nz-button]:hover {
+  background-color: #40a9ff;
+}
+
+.car-image-container {
+  display: flex;
+  justify-content: center; /* Căn giữa hình ảnh */
+  margin-bottom: 15px; /* Thêm khoảng cách bên dưới hình ảnh */
+  border-radius: 6px; /* Bo tròn góc hình ảnh container */
+  overflow: hidden; /* Ẩn phần hình ảnh tràn ra ngoài border-radius */
+}
+
+.car-image-container img {
+  max-width: 100%; /* Đảm bảo hình ảnh không vượt quá kích thước container */
+  height: auto;
+  border-radius: 6px; /* Bo tròn góc hình ảnh */
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08); /* Thêm bóng đổ nhẹ cho hình ảnh */
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}

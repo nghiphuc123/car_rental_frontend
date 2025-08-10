@@ -1,0 +1,75 @@
+<div *ngIf="isLoading" class="loading">
+  <p>Đang tải thông tin thanh toán...</p>
+</div>
+
+<div *ngIf="!isLoading && booking && carDetails && userInfo" class="payment-container">
+  <h2>Thông tin thanh toán</h2>
+
+  <h3>Thông tin xe</h3>
+  <div class="car-info">
+    <img *ngIf="carImage" [src]="carImage" alt="Ảnh xe" class="car-image" />
+    <div>
+      <p><strong>Tên xe:</strong> {{ carDetails.brand }} {{ carDetails.model }}</p>
+      <p><strong>Giá thuê/ngày:</strong> {{ carDetails.price | number }} VND</p>
+    </div>
+  </div>
+
+  <h3>Thông tin đặt xe</h3>
+  <div class="booking-info">
+    <p><strong>Ngày bắt đầu:</strong> {{ booking.fromDate | date:'dd/MM/yyyy' }}</p>
+    <p><strong>Ngày kết thúc:</strong> {{ booking.toDate | date:'dd/MM/yyyy' }}</p>
+    <p><strong>Số ngày:</strong> {{ booking.days }} ngày</p>
+    <p><strong>Tổng tiền:</strong> {{ booking.price | number }} VND</p>
+  </div>
+
+  <h3>Người đặt</h3>
+  <div class="user-info">
+    <p><strong>Họ tên:</strong> {{ userInfo.name }}</p>
+    <p><strong>Email:</strong> {{ userInfo.email }}</p>
+    <p><strong>SĐT:</strong> {{ userInfo.phone }}</p>
+  </div>
+
+  <h3>Chọn hình thức thanh toán</h3>
+  <form class="payment-method-form">
+    <!-- <label class="payment-option">
+      <input type="radio" name="paymentMethod" [(ngModel)]="selectedPaymentMethod" value="vnpay" />
+      <img src="https://vinadesign.vn/uploads/images/2023/05/vnpay-logo-vinadesign-25-12-57-55.jpg" alt="VNPAY" /> VNPAY
+    </label> -->
+
+    <label class="payment-option">
+      <input type="radio" name="paymentMethod" [(ngModel)]="selectedPaymentMethod" value="momo" />
+      <img src="https://upload.wikimedia.org/wikipedia/vi/f/fe/MoMo_Logo.png" alt="MoMo" /> MoMo
+    </label>
+
+    <label class="payment-option">
+      <input type="radio" name="paymentMethod" [(ngModel)]="selectedPaymentMethod" value="card" />
+      <img src="https://static.vecteezy.com/system/resources/previews/000/357/048/non_2x/vector-credit-card-icon.jpg" alt="Thẻ ngân hàng" /> Thẻ ngân hàng
+    </label>
+
+    <label class="payment-option">
+      <input type="radio" name="paymentMethod" [(ngModel)]="selectedPaymentMethod" value="cash" />
+      <img src="https://static.vecteezy.com/system/resources/previews/000/357/048/non_2x/vector-credit-card-icon.jpg" alt="Tiền mặt" /> Tiền mặt
+    </label>
+  </form>
+
+  <h3>Chọn số tiền thanh toán</h3>
+  <form class="payment-amount-form">
+    <label class="payment-option">
+      <input type="radio" name="paymentAmount" [(ngModel)]="selectedPaymentType" value="full" /> Thanh toán toàn bộ (100%)
+    </label>
+    <label class="payment-option">
+      <input type="radio" name="paymentAmount" [(ngModel)]="selectedPaymentType" value="deposit" /> Đặt cọc trước (50%)
+    </label>
+  </form>
+
+
+  <div style="text-align: right; margin-top: 20px;">
+    <button nz-button nzType="primary" (click)="onPay()" [disabled]="!selectedPaymentMethod">
+      Xác nhận thanh toán
+    </button>
+  </div>
+</div>
+
+<div *ngIf="!isLoading && !booking">
+  <p>⚠️ Không tìm thấy thông tin đơn đặt xe.</p>
+</div>

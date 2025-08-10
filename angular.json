@@ -24,14 +24,21 @@
               {
                 "glob": "**/*",
                 "input": "public"
+              },
+              {
+                "glob": "**/*",
+                "input": "./node_modules/@ant-design/icons-angular/src/inline-svg/",
+                "output": "/assets/"
               }
             ],
             "styles": [
+              "src/theme.less",
               "src/styles.css"
             ],
             "scripts": [],
             "server": "src/main.server.ts",
             "prerender": true,
+            
             "ssr": {
               "entry": "server.ts"
             }
@@ -97,5 +104,8 @@
         }
       }
     }
+  },
+  "cli": {
+    "analytics": "aa00d2b1-b6f4-45b6-8854-6e40c1b35ef6"
   }
 }

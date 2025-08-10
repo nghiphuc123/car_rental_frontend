@@ -1,0 +1,59 @@
+<div class="booking-detail-container" *ngIf="booking">
+  <h2>Chi tiết đơn đặt xe #{{ booking.id }}</h2>
+  <p><strong>Họ tên:</strong> {{ booking.username }}</p>
+  <p><strong>Email:</strong> {{ booking.email }}</p>
+  <p><strong>Địa chỉ:</strong> {{ booking.address }}</p>
+  <p><strong>Xe ID:</strong> {{ booking.carId }}</p>
+  <p><strong>Ngày thuê:</strong> {{ booking.fromDate }}</p>
+  <p><strong>Ngày trả:</strong> {{ booking.toDate }}</p>
+  <p><strong>Số ngày:</strong> {{ booking.days }}</p>
+  <p><strong>Hình thức thuê xe:</strong> {{ booking.isSelfDriving ? 'Tự lái' : 'Có tài xế' }}</p>
+  <p><strong>Tổng tiền:</strong> {{ booking.price | currency:'VND' }}</p>
+  <!-- Ảnh GPLX -->
+    <div *ngIf="booking.driverLicenseImage">
+      <strong>Ảnh GPLX:</strong><br />
+      <img [src]="booking.driverLicenseImage" class="doc-img" />
+    </div>
+
+    <!-- Ảnh CMND/CCCD -->
+    <div *ngIf="booking.identityCardImage">
+      <strong>Ảnh CMND/CCCD:</strong><br />
+      <img [src]="booking.identityCardImage" class="doc-img" />
+    </div>
+  <!-- <p><strong>Trạng thái trống:</strong> {{ booking.available }}</p> -->
+  <p><strong>Trạng thái:</strong> {{ booking.bookCarStatus }}</p>
+
+  <!-- Thông báo và nút duyệt yêu cầu hủy (chỉ hiển thị khi có yêu cầu) -->
+  <div *ngIf="booking?.bookCarStatus === 'WAITING_FOR_CANCEL_APPROVAL'" class="cancel-request-box">
+    <p style="color: orange; font-weight: 500;">
+      ⚠️ Người dùng đã yêu cầu hủy đơn. Bạn có thể phê duyệt hủy tại đây.
+    </p>
+    <button class="btn btn-primary" (click)="approveCancel()">Duyệt yêu cầu hủy</button>
+  </div>
+
+</div>
+
+
+<div class="car-detail-container" *ngIf="car">
+  <hr />
+  <h3>Thông tin xe</h3>
+  <p><strong>Tên xe:</strong> {{ car.name }}</p>
+  <p><strong>Hãng:</strong> {{ car.brand }}</p>
+  <p><strong>Loại xe:</strong> {{ car.type }}</p>
+  <p><strong>Số chỗ:</strong> {{ car.seats }}</p>
+  <p><strong>Năm:</strong> {{ car.year | date:'yyyy' }}</p>
+  <p><strong>Màu sắc:</strong> {{ car.color }}</p>
+  <p><strong>Hộp số:</strong> {{ car.transmission }}</p>
+  <p><strong>Trạng thái trống:</strong> {{ car.available }}</p>
+  <p><strong>Giá thuê/ngày:</strong> {{ car.price | currency:'VND' }}</p>
+
+  <div class="car-images">
+    <img *ngFor="let img of car.returnedImages"
+         [src]="'data:image/jpeg;base64,' + img"
+         alt="Ảnh xe"
+         class="car-image" />
+  </div>
+</div>
+
+
+

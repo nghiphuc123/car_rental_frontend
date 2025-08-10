@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+</head>
+<body>
+    <div class="container">
+        <!-- <aside class="sidebar">
+            <h2>Admin Panel</h2>
+            <nav>
+                <ul>
+                    <li><a href="#">Dashboard</a></li>
+                    <li><a href="#">Users</a></li>
+                    <li><a href="#">Cars</a></li>
+                    <li><a href="#">Reservations</a></li>
+                    <li routerLink="/admin/brand"><a>Brands</a></li>
+                </ul>
+            </nav>
+        </aside> -->
+        <app-admin-sidebar></app-admin-sidebar>
+        <div class="main-content">
+            <div style="background-color: #F8F8F8;">
+
+              <button (click)="toggleSelectAll()" class="btn-select-all">
+                {{ isAllSelected() ? 'Bỏ chọn tất cả' : 'Chọn tất cả' }}
+              </button>
+
+              <button (click)="deleteSelectedCars()" class="btn-delete-multiple" [disabled]="!selectedCarIds.length">
+                Xóa các xe đã chọn
+              </button>
+
+<div *ngFor="let car of displayedCars" class="car-card">
+  <div class="car-images">
+    <img *ngIf="car.processedImgs && car.processedImgs.length" [src]="car.processedImgs[0]" alt="Car Image">
+      </div>
+          <div class="car-info">
+            <input type="checkbox" class="car-checkbox" [checked]="selectedCarIds.includes(car.id)" (change)="toggleSelection(car.id)" />
+            <h2>{{ car.brand }} - {{ car.name }}</h2>
+            <p>{{ car.description }}</p>
+            <hr>
+            <h5>
+              Giá / ngày: <b>{{ car.price | currency:'VND':'symbol':'1.0-0' }}</b> -
+              Màu sắc: <b>{{ car.color }}</b> -
+              Hộp số: <b>{{ car.transmission }}</b> -
+              Kiểu xe: <b>{{ car.type }}</b> -
+              Năm sản xuất: <b>{{ car.year | date: 'yyyy' }}</b> -
+              Số chỗ: <b>{{ car.seats }}</b> - 
+              Số lượng xe: <b>{{ car.quantity }}</b>
+            </h5>
+            <div class="button-container">
+              <button class="btn-delete" (click)="deleteCar(car.id)">Delete</button>
+              <button class="btn-update" [routerLink]="'/admin/car/' + car.id">Update</button>
+            </div>
+          </div>
+        </div>
+            </div>
+          
+            <nz-pagination 
+              style="margin-top: 17px; text-align: center;" 
+              [nzPageSize]="pageSize"
+              [nzTotal]="cars.length"
+              [nzPageIndex]="currentPage"
+              (nzPageIndexChange)="onPageChange($event)">
+            </nz-pagination>
+          </div>
+          
+        
+    </div>
+</body>
+</html>

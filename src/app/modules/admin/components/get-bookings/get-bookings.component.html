@@ -1,0 +1,134 @@
+<div class="admin-layout">
+  <!-- Sidebar -->
+  <app-admin-sidebar></app-admin-sidebar>
+
+  <!-- Nội dung chính -->
+  <div class="admin-main">
+    <div class="booking-table-container">
+      <nz-spin [nzSpinning]="isSpinning" [nzSize]="'large'" nzTip="Working...">
+        <div style="margin-bottom: 15px; display: flex; gap: 10px; flex-wrap: wrap; justify-content: space-between; align-items: center;">
+          <input
+            type="text"
+            placeholder="Tìm theo tên, email hoặc trạng thái..."
+            [(ngModel)]="searchKeyword"
+            (ngModelChange)="onSearchBooking()"
+            style="padding: 6px 12px; width: 300px;"/>
+
+          <input 
+            type="number" 
+            min="1" 
+            placeholder="Số ngày thuê..." 
+            [(ngModel)]="searchDays" 
+            (ngModelChange)="onSearchBooking()" 
+            style="padding: 6px 12px; width: 160px;"
+          />
+          
+          <select 
+            [(ngModel)]="searchStatus" 
+            (ngModelChange)="onSearchStatusChange($event)" 
+            style="padding: 6px 12px; width: 180px;">
+
+            <option value="">-- Tất cả trạng thái --</option>
+            <option value="PENDING">Đang chờ</option>
+            <option value="APPROVED">Chấp nhận</option>
+            <option value="REJECTED">Từ chối</option>
+            <option value="COMPLETED">Hoàn thành</option>
+            <option value="WAITING_FOR_CANCEL_APPROVAL">Chờ duyệt hủy</option>
+            <option value="CANCELLED_BY_USER">Người dùng hủy</option>
+            <option value="CANCELLED_BY_ADMIN">Admin đã hủy</option>
+          </select>
+
+          <div style="display: flex; gap: 10px;">
+            <label>Từ ngày:</label>
+            <input type="date" [(ngModel)]="searchFromDate" (ngModelChange)="onSearchBooking()" />
+
+            <label>Đến ngày:</label>
+            <input type="date" [(ngModel)]="searchToDate" (ngModelChange)="onSearchBooking()" />
+          </div>
+        </div>
+
+        <nz-table 
+          [nzData]="displayedBookings" 
+          [nzPageSize]="pageSize" 
+          [nzShowPagination]="false">
+          <thead>
+            <tr>
+              <th>Người thuê</th>
+              <th>Email</th>
+              <th>Ngày tạo</th>
+              <th>Từ ngày</th>
+              <th>Đến ngày</th>
+              <th>Số ngày</th>
+              <th>Tên xe</th>
+              <th>Đơn giá</th>
+              <th>Giá</th>
+              <th>Trạng thái</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let booking of displayedBookings" 
+              [ngClass]="{'highlight-row': isUrgent(booking.fromDate)}">
+
+              <td>{{ booking.username }}</td>
+              <td>{{ booking.email }}</td>
+              <td>{{ booking.createdDate | date: 'dd/MM/yyyy HH:mm:ss' }}</td>
+              <td>{{ booking.fromDate | date: 'dd/MM/yyyy HH:mm:ss' }}</td>
+              <td>{{ booking.toDate | date: 'dd/MM/yyyy HH:mm:ss' }}</td>
+              <td>{{ booking.days }}</td>
+              <td>{{ booking.carName }}</td>
+              <td>{{ booking.unitPrice | currency:'VND' }}</td>
+              <td>{{ booking.price | currency }}</td>
+              <td>
+                <strong [ngStyle]="{
+                  'color': 
+                    booking.bookCarStatus === 'APPROVED' ? 'green' :
+                    booking.bookCarStatus === 'REJECTED' ? 'blue' :
+                    booking.bookCarStatus === 'PENDING' ? '#FFA500' :
+                    booking.bookCarStatus === 'WAITING_FOR_CANCEL_APPROVAL' ? '#FF8C00' :
+                    booking.bookCarStatus?.startsWith('CANCELLED') ? 'red' : 'black'
+                }">
+                  {{ translateStatus(booking.bookCarStatus) }}
+                </strong>
+              </td>
+
+              <td>
+                <!-- Nút Xem chi tiết luôn hiển thị -->
+                <button class="btn-detail" [routerLink]="['/admin/booking', booking.id, 'details']">Xem chi tiết</button>
+
+                <span *ngIf="booking.bookCarStatus == 'PENDING'">
+                  <button class="btn-approve" (click)="changeBookingStatus(booking.id, 'Approve')">Chấp nhận</button>
+                  <button class="btn-reject" (click)="changeBookingStatus(booking.id, 'Reject')">Từ chối</button>
+                </span>
+
+                <span *ngIf="booking.bookCarStatus == 'WAITING_FOR_CANCEL_APPROVAL'">
+                  <button class="btn-cancel" [routerLink]="['/admin/booking', booking.id, 'details']">Duyệt hủy</button>
+                </span>
+
+                <span *ngIf="canDeleteBooking(booking.bookCarStatus)">
+                  <button class="btn-delete" (click)="deleteBooking(booking.id)">Xóa</button>
+                </span>
+
+              </td>
+            </tr>
+          </tbody>
+        </nz-table>
+      </nz-spin>
+
+      <!-- <button 
+        style="padding: 8px 16px; background-color: #007bff; color: white; border-radius: 4px; border: none;"
+        (click)="triggerAutoReturn()">
+        Kiểm tra & Tự động hoàn trả xe
+      </button> -->
+
+
+      <nz-pagination 
+        style="margin-top: 17px; text-align: center;" 
+        [nzPageSize]="pageSize"
+        [nzPageIndex]="currentPage"
+        [nzTotal]="bookings?.length || 0"
+        (nzPageIndexChange)="onPageChange($event)">
+      </nz-pagination>
+    </div>
+  </div>
+</div>

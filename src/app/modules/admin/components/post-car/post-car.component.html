@@ -1,0 +1,126 @@
+<div class="admin-layout">
+  <app-admin-sidebar></app-admin-sidebar>
+
+  <div class="admin-main">
+    <div class="car-form-container">
+      <!-- Your form giữ nguyên ở đây -->
+      <div class="car-form-container">
+         <nz-form [formGroup]="postCarForm" (ngSubmit)="postCar()" nzLayout="vertical">
+          <nz-form-item>
+            <!-- <nz-form-label>Upload Image</nz-form-label> -->
+            <nz-form-control>
+              <input type="file" (change)="onFilesSelected($event)" accept="image/*" multiple />
+              <div class="image-preview-multiple">
+                <img *ngFor="let preview of imagePreviews" [src]="preview" alt="Car Image" />
+              </div>
+            </nz-form-control>
+          </nz-form-item>
+      
+         
+          <nz-form-item>
+            <nz-form-label>Tên thương hiệu</nz-form-label>
+            <nz-form-control>
+              <nz-select formControlName="brand" nzPlaceHolder="Chọn thương hiệu">
+                <nz-option 
+                  *ngFor="let brand of listOfBrands" 
+                  [nzLabel]="brand.name" 
+                  [nzValue]="brand.id">
+                </nz-option>
+              </nz-select>
+            </nz-form-control>
+          </nz-form-item>
+      
+          <nz-form-item>
+            <nz-form-label>Tên xe</nz-form-label>
+            <nz-form-control>
+              <input nz-input formControlName="name" placeholder="Tên xe" />
+            </nz-form-control>
+          </nz-form-item>
+      
+          <nz-form-item>
+            <nz-form-label>Kiểu xe</nz-form-label>
+            <nz-form-control>
+              <nz-select formControlName="type" nzPlaceHolder="Chọn kiểu xe">
+                <nz-option *ngFor="let type of listOfType" nzValue="{{ type }}" nzLabel="{{ type }}"></nz-option>
+              </nz-select>
+            </nz-form-control>
+          </nz-form-item>
+      
+          <nz-form-item>
+            <nz-form-label>Hộp số</nz-form-label>
+            <nz-form-control>
+              <nz-select formControlName="transmission" nzPlaceHolder="Chọn hộp số">
+                <nz-option *ngFor="let transmission of listOfTransmission" nzValue="{{ transmission }}" nzLabel="{{ transmission }}"></nz-option>
+              </nz-select>
+            </nz-form-control>
+          </nz-form-item>
+      
+          <nz-form-item>
+            <nz-form-label>Màu sắc</nz-form-label>
+            <nz-form-control>
+              <nz-select formControlName="color" nzPlaceHolder="Chọn màu sắc">
+                <nz-option *ngFor="let color of listOfColor" nzValue="{{ color }}" nzLabel="{{ color }}"></nz-option>
+              </nz-select>
+            </nz-form-control>
+          </nz-form-item>
+      
+          <nz-form-item>
+            <nz-form-label>Năm sản xuất</nz-form-label>
+            <nz-form-control>
+              <nz-date-picker formControlName="year" nzPicker="year" style="width: 100%"></nz-date-picker>
+            </nz-form-control>
+          </nz-form-item>
+      
+          <nz-form-item>
+            <nz-form-label>Giá thuê / Ngày</nz-form-label>
+            <nz-form-control>
+              <input nz-input formControlName="price" type="number" placeholder="Price" />
+            </nz-form-control>
+          </nz-form-item>
+
+                    <nz-form-item>
+                  <nz-form-label>Số lượng</nz-form-label>
+                  <nz-form-control>
+                    <input nz-input formControlName="quantity" type="number" placeholder="số lượng" />
+                  </nz-form-control>
+                </nz-form-item>
+
+          <nz-form-item>
+            <nz-form-label>Số chỗ ngồi</nz-form-label>
+            <nz-form-control>
+              <input nz-input formControlName="seats" type="number" min="1" max="20" placeholder="Số chỗ ngồi" />
+            </nz-form-control>
+          </nz-form-item>
+
+      
+          <nz-form-item>
+            <nz-form-label>Mô tả</nz-form-label>
+            <nz-form-control>
+              <textarea nz-input formControlName="description" placeholder="Mô tả xe" rows="3"></textarea>
+            </nz-form-control>
+          </nz-form-item>
+
+          <nz-form-item>
+            <nz-form-label>Trạng thái xe</nz-form-label>
+            <nz-form-control>
+              <nz-select formControlName="available" nzPlaceHolder="Chọn trạng thái">
+                <nz-option [nzValue]="true" nzLabel="Còn xe"></nz-option>
+                <nz-option [nzValue]="false" nzLabel="Hết xe"></nz-option>
+              </nz-select>
+            </nz-form-control>
+          </nz-form-item>
+
+      
+          <nz-form-item>
+            <nz-form-control>
+              <button nz-button nzType="primary" nzBlock [disabled]="!postCarForm.valid" class="post-button" (click)="postCar()">
+                Thêm xe
+              </button>
+            </nz-form-control>
+          </nz-form-item>
+        </nz-form>
+      </div>
+    </div>
+  </div>
+</div>
+

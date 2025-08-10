@@ -1,0 +1,112 @@
+<div class="admin-layout">
+  <app-admin-sidebar></app-admin-sidebar>
+
+  <div class="brand-page">
+    <div class="brand-header">
+      <h2>Danh Sách Thương Hiệu</h2>
+        <input
+          type="text"
+          placeholder="Tìm kiếm theo tên hoặc nội dung..."
+          [(ngModel)]="searchKeyword"
+          (ngModelChange)="onSearchBrand()"
+          class="form-control"
+          style="width: 300px; margin-right: 15px;"
+        />
+      <button class="add-brand-button" (click)="openModal()">+ Thêm Thương Hiệu</button>
+    </div>
+
+    <div *ngIf="brands.length > 0; else noBrands" class="brand-list">
+      <div class="brand-card" *ngFor="let brand of filteredBrands">
+        <img [src]="brand.processedImg" alt="Ảnh thương hiệu" class="brand-image" />
+        <div class="brand-name">{{ brand.name }}</div>
+
+        <div class="brand-actions">
+          <button class="edit-btn" (click)="openEditModal(brand)">Sửa</button>
+          <button class="delete-btn" (click)="deleteBrandById(brand.id)">Xóa</button>
+        </div>
+      </div>
+    </div>
+    <ng-template #noBrands>
+      <div class="no-brands">Không có thương hiệu nào.</div>
+    </ng-template>
+    
+  </div>
+</div>
+
+<!-- Modal Form -->
+<div class="modal-overlay" *ngIf="isModalOpen" (click)="closeModal()"></div>
+
+<div class="modal" *ngIf="isModalOpen" (click)="$event.stopPropagation()">
+  <form [formGroup]="postBrandForm" (ngSubmit)="postBrand()" class="modal-form">
+    <h2>Thêm Thương Hiệu</h2>
+
+    <div class="form-item">
+      <label for="name">Tên Thương Hiệu</label>
+      <input id="name" formControlName="name" type="text" placeholder="Nhập tên thương hiệu" class="form-input" />
+      <div *ngIf="postBrandForm.get('name')?.invalid && postBrandForm.get('name')?.touched" class="error-message">
+        Tên thương hiệu là bắt buộc
+      </div>
+    </div>
+
+    <label for="noidung">Nội dung:</label>
+<textarea
+  id="noidung"
+  formControlName="noidung"
+  placeholder="Nhập nội dung"
+  rows="4"
+  cols="50"
+></textarea>
+
+    <div class="form-item">
+      <label for="image">Hình Ảnh Thương Hiệu</label>
+      <input id="image" type="file" (change)="onImageChange($event)" accept="image/*" class="form-input-file" />
+      <div *ngIf="postBrandForm.get('image')?.invalid && postBrandForm.get('image')?.touched" class="error-message">
+        Hình ảnh là bắt buộc
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" [disabled]="postBrandForm.invalid" class="submit-button">Tạo Thương Hiệu</button>
+      <button type="button" class="cancel-button" (click)="closeModal()">Hủy</button>
+    </div>
+  </form>
+</div>
+
+
+<!-- Modal Edit -->
+<div class="modal-overlay" *ngIf="isEditModalOpen" (click)="closeEditModal()"></div>
+
+<div class="modal" *ngIf="isEditModalOpen" (click)="$event.stopPropagation()">
+ <form [formGroup]="editBrandForm" class="modal-form" (ngSubmit)="submitEditForm()">
+  <h2>Cập Nhật Thương Hiệu</h2>
+
+  <div class="form-item">
+    <label for="edit-name">Tên Thương Hiệu</label>
+    <input id="edit-name" formControlName="name" type="text" placeholder="Nhập tên thương hiệu" class="form-input" />
+  </div>
+
+  <label for="edit-noidung">Nội dung:</label>
+  <textarea id="edit-noidung" formControlName="noidung" placeholder="Nhập nội dung" rows="4" cols="50"></textarea>
+
+  <div class="form-item">
+    <label for="edit-image">Hình Ảnh Thương Hiệu</label>
+    <input id="edit-image" type="file" (change)="onEditImageChange($event)" accept="image/*" class="form-input-file" />
+  </div>
+
+  <!-- Hiển thị ảnh hiện tại nếu có -->
+<!-- Ảnh preview trong modal sửa -->
+  <div *ngIf="editImagePreviewUrl" class="image-preview">
+    <img [src]="editImagePreviewUrl" alt="Ảnh thương hiệu" style="max-width: 200px; max-height: 200px;" />
+  </div>
+
+  <!-- Input chọn ảnh -->
+  <input type="file" (change)="onEditImageChange($event)" />
+
+
+  <div class="form-actions">
+    <button type="submit" [disabled]="editBrandForm.invalid" class="submit-button">Cập Nhật</button>
+    <button type="button" class="cancel-button" (click)="closeEditModal()">Hủy</button>
+  </div>
+</form>
+
+</div>

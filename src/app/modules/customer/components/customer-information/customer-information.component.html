@@ -1,0 +1,117 @@
+<!-- Thông tin user -->
+<div class="user-info" *ngIf="user">
+  <h2>Thông tin khách hàng</h2>
+  <p><strong>Họ tên:</strong> {{ user.name }}</p>
+  <p><strong>Email:</strong> {{ user.email }}</p>
+  <p><strong>Địa chỉ:</strong> {{ user.address }}</p>
+  <p><strong>Số điện thoại:</strong> {{ user.phone }}</p>
+  <p><strong>Ảnh GPLX:</strong><br />
+    <img *ngIf="user.driverLicenseImage" [src]="user.driverLicenseImage" height="100" />
+  </p>
+
+  <p><strong>Ảnh CMND:</strong><br />
+    <img *ngIf="user.identityCardImage" [src]="user.identityCardImage" height="100" />
+  </p>
+
+  <button class="btn btn-primary mt-3" (click)="openEditModal()">Chỉnh sửa thông tin</button>
+</div>
+
+<div *ngIf="!user" class="user-info no-data">
+  Không tìm thấy thông tin khách hàng.
+</div>
+
+<!-- Modal thuần Angular -->
+
+<div class="modal-wrapper" *ngIf="isEditModalOpen" (click)="closeEditModal()">
+  <div class="modal" (click)="$event.stopPropagation()">
+    <form (ngSubmit)="updateUserInfo()">
+      <h5>Chỉnh sửa thông tin</h5>
+
+      <!-- Họ và tên -->
+      <label for="name">Họ và tên:</label>
+      <input
+        type="text"
+        id="name"
+        name="name"
+        [(ngModel)]="editUser.name"
+        required
+      />
+
+      <!-- Email -->
+      <label for="email">Email:</label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        [(ngModel)]="editUser.email"
+        required
+      />
+
+      <!-- Số điện thoại -->
+      <label for="phone">Số điện thoại:</label>
+      <input
+        type="tel"
+        id="phone"
+        name="phone"
+        [(ngModel)]="editUser.phone"
+        required
+      />
+
+      <!-- Địa chỉ -->
+      <label for="address">Địa chỉ:</label>
+      <input
+        type="text"
+        id="address"
+        name="address"
+        [(ngModel)]="editUser.address"
+        required
+      />
+
+      <!-- CMND -->
+      <label for="identityCardImage">Ảnh CMND:</label>
+      <input
+        type="file"
+        id="identityCardImage"
+        name="identityCardImage"
+        (change)="onFileChange($event, 'identityCard')"
+        accept="image/*"
+      />
+
+      <!-- GPLX -->
+      <label for="driverLicenseImage">Ảnh GPLX:</label>
+      <input
+        type="file"
+        id="driverLicenseImage"
+        name="driverLicenseImage"
+        (change)="onFileChange($event, 'driverLicense')"
+        accept="image/*"
+      />
+
+      <!-- Hiển thị ảnh -->
+      <div class="image-preview">
+        <div *ngIf="editUser.identityCardImage">
+          <label>CMND:</label>
+          <img [src]="editUser.identityCardImage" />
+          <button type="button" (click)="removeImage('identityCard')">Xóa ảnh CMND</button>
+        </div>
+
+        <div *ngIf="editUser.driverLicenseImage">
+          <label>GPLX:</label>
+          <img [src]="editUser.driverLicenseImage" />
+          <button type="button" (click)="removeImage('driverLicense')">Xóa ảnh GPLX</button>
+        </div>
+      </div>
+
+
+      <!-- Thông báo lỗi -->
+      <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+
+      <!-- Buttons -->
+      <div class="modal-buttons">
+        <button type="button" (click)="closeEditModal()">Hủy</button>
+        <button type="submit">Lưu thay đổi</button>
+      </div>
+    </form>
+  </div>
+</div>
+

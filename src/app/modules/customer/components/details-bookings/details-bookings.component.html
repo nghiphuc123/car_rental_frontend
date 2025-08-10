@@ -1,0 +1,226 @@
+<nz-spin [nzSpinning]="isLoading" [nzSize]="'large'" nzTip="Loading...">
+  <div *ngIf="!isLoading && booking" class="booking-container">
+    <h2>Chi tiết Booking</h2>
+    <form nz-form class="booking-form">
+      <div class="grid-container">
+        <div class="booking-info">
+          <h3>Thông tin Booking</h3>
+
+          <div nz-form-item>
+            <div nz-form-label>
+              <label for="bookingId">Mã Booking:</label>
+            </div>
+            <div nz-form-control>
+              <input id="bookingId" nz-input [value]="booking.id || booking.bookingId" disabled />
+            </div>
+          </div>
+
+          <div nz-form-item>
+            <div nz-form-label>
+              <label for="fromDate">Từ ngày:</label>
+            </div>
+            <div nz-form-control>
+              <input id="fromDate" nz-input [value]="booking.fromDate | date: 'MMM d, y, h:mm a'" disabled />
+            </div>
+          </div>
+
+          <div nz-form-item>
+            <div nz-form-label>
+              <label for="toDate">Đến ngày:</label>
+            </div>
+            <div nz-form-control>
+              <input id="toDate" nz-input [value]="booking.toDate | date: 'MMM d, y, h:mm a'" disabled />
+            </div>
+          </div>
+
+          <div nz-form-item>
+            <div nz-form-label>
+              <label for="days">Số ngày:</label>
+            </div>
+            <div nz-form-control>
+              <input id="days" nz-input [value]="booking.days" disabled />
+            </div>
+          </div>
+
+                    <div nz-form-item>
+            <div nz-form-label>
+              <label for="days">Số lượng:</label>
+            </div>
+            <div nz-form-control>
+              <input id="days" nz-input [value]="booking.quantity" disabled />
+            </div>
+          </div>
+
+          <div nz-form-item>
+            <div nz-form-label>
+              <label for="days">Có tài xế:</label>
+            </div>
+            <div nz-form-control>
+              <input
+                id="driverOption"
+                nz-input
+                [value]="booking.isSelfDriving ? 'Tự lái' : 'Có tài xế'"
+                disabled
+              />
+            </div>
+          </div>
+
+          <div nz-form-item>
+            <div nz-form-label>
+              <label for="price">Tổng giá:</label>
+            </div>
+            <div nz-form-control>
+              <input id="price" nz-input [value]="booking.price | currency" disabled />
+            </div>
+          </div>
+
+          <div nz-form-item>
+            <div nz-form-label>
+              <label for="status">Trạng thái:</label>
+            </div>
+            <div nz-form-control>
+              <input id="status" nz-input [value]="booking.bookCarStatus" disabled />
+            </div>
+          </div>
+
+          <div *ngIf="booking.customerId" nz-form-item>
+            <div nz-form-label>
+              <label for="customerId">Mã Khách hàng:</label>
+            </div>
+            <div nz-form-control>
+              <input id="customerId" nz-input [value]="booking.customerId" disabled />
+            </div>
+          </div>
+
+          <div *ngIf="booking.customerName" nz-form-item>
+            <div nz-form-label>
+              <label for="customerName">Tên Khách hàng:</label>
+            </div>
+            <div nz-form-control>
+              <input id="customerName" nz-input [value]="booking.customerName" disabled />
+            </div>
+          </div>
+
+          <div *ngIf="booking.bookingDate" nz-form-item>
+            <div nz-form-label>
+              <label for="bookingDate">Ngày đặt phòng:</label>
+            </div>
+            <div nz-form-control>
+              <input id="bookingDate" nz-input [value]="booking.bookingDate | date: 'MMM d, y, h:mm a'" disabled />
+            </div>
+          </div>
+        </div>
+
+        <div *ngIf="carDetails" class="car-info">
+          <div nz-form-item class="car-image-container">
+            <img *ngIf="carImage" [src]="carImage" alt="Hình ảnh xe" />
+          </div>
+          <h3>Thông tin Xe</h3>
+          <div nz-form-item>
+            <div nz-form-label>
+              <label for="carName">Tên xe:</label>
+            </div>
+            <div nz-form-control>
+              <input id="carName" nz-input [value]="carDetails.name" disabled />
+            </div>
+          </div>
+
+          <div nz-form-item>
+            <div nz-form-label>
+              <label for="carBrand">Hãng xe:</label>
+            </div>
+            <div nz-form-control>
+              <input id="carBrand" nz-input [value]="carDetails.brand" disabled />
+            </div>
+          </div>
+
+          <div nz-form-item>
+            <div nz-form-label>
+              <label for="carType">Loại xe:</label>
+            </div>
+            <div nz-form-control>
+              <input id="carType" nz-input [value]="carDetails.type" disabled />
+            </div>
+          </div>
+
+          <div nz-form-item>
+            <div nz-form-label>
+              <label for="carTransmission">Hộp số:</label>
+            </div>
+            <div nz-form-control>
+              <input id="carTransmission" nz-input [value]="carDetails.transmission" disabled />
+            </div>
+          </div>
+
+          <div nz-form-item>
+            <div nz-form-label>
+              <label for="carPrice">Giá thuê/ngày:</label>
+            </div>
+            <div nz-form-control>
+              <input id="carPrice" nz-input [value]="carDetails.price | currency" disabled />
+            </div>
+          </div>
+
+          <div nz-form-item>
+            <div nz-form-label>
+              <label for="carYear">Năm sản xuất:</label>
+            </div>
+            <div nz-form-control>
+              <input id="carYear" nz-input [value]="carDetails.year | date: 'yyyy'" disabled />
+            </div>
+          </div>
+
+          <div nz-form-item class="full-width">
+            <div nz-form-label>
+              <label for="carDescription">Mô tả:</label>
+            </div>
+            <div nz-form-control>
+              <textarea id="carDescription" nz-input rows="4" [value]="carDetails.description" disabled></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    <div nz-form-item class="submit-btn">
+      <div nz-form-control style="text-align: right;">
+
+        <!-- PENDING -->
+        <button style="cursor: pointer;" *ngIf="booking.bookCarStatus === 'PENDING'"
+                nz-button 
+                nzType="default" 
+                disabled 
+                style="background-color: #fadb14; color: #000; border-color: #fadb14;">
+          Chờ kiểm duyệt
+        </button>
+
+        <!-- APPROVED -->
+        <button style="cursor: pointer;" *ngIf="booking.bookCarStatus === 'APPROVED'"
+                nz-button 
+                nzType="primary"
+                [routerLink]="['/customer/payment', booking.id]"
+                style="background-color: #52c41a; border-color: #52c41a;">
+          Thanh toán
+        </button>
+
+        <!-- REJECTED -->
+        <button style="cursor: pointer;" *ngIf="booking.bookCarStatus === 'REJECTED'"
+                nz-button 
+                nzType="default" 
+                (click)="goBack()"
+                style="background-color: #ff4d4f; color: white; border-color: #ff4d4f;">
+          Trở về
+        </button>
+
+        <!-- HỦY ĐƠN - chỉ hiển thị nếu đã APPROVED -->
+        <button *ngIf="booking.bookCarStatus === 'APPROVED'" 
+                nz-button 
+                nzType="default" 
+                (click)="cancelBooking(booking.id)"
+                style="background-color: #ff7875; color: white; border-color: #ff7875;">
+          Yêu cầu hủy
+        </button>
+      </div>
+    </div>
+    </form>
+  </div>
+</nz-spin>
